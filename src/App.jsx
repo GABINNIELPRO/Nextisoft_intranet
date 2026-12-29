@@ -1,0 +1,122 @@
+import { useEffect, useState } from 'react';
+import { families, slides } from './slides.jsx';
+import { POPS } from './data.js';
+
+export default function App() {
+  const [i, setI] = useState(() => window.location.hash.startsWith('#/familles/') ? slides.findIndex((s) => s.title === 'Les cinq familles') : 0);
+  const [hash, setHash] = useState(() => window.location.hash);
+  const [pop, setPop] = useState(null);
+  const [somOpen, setSomOpen] = useState(false);
+  const n = slides.length;
+  const family = families.find((f) => hash === `#/familles/${f.slug}`);
+
+  const go = (k) => {
+    setPop(null);
+    if (window.location.hash) {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+      setHash('');
+    }
+    setI(Math.max(0, Math.min(n - 1, k)));
+  };
+  const togglePop = (k) => setPop((p) => (p === k ? null : k));
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const nextHash = window.location.hash;
+      setHash(nextHash);
+      setPop(null);
+      setSomOpen(false);
+      if (families.some((f) => nextHash === `#/familles/${f.slug}`)) {
+        setI(slides.findIndex((s) => s.title === 'Les cinq familles'));
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setPop(null);
+        setSomOpen(false);
+      }
+      if (e.target.matches('input, textarea, select')) return;
+      if (!family && e.key === 'ArrowRight') go(i + 1);
+      if (!family && e.key === 'ArrowLeft') go(i - 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const Current = family ? family.Component : slides[i].Component;
+
+  return (
+    <div className="deck">
+      <header className="dbar">
+        <b className="app-brand">Présentation client <img src="/nextisoft.webp" alt="Nextisoft" /></b>
+        <span className="count">{family ? 'Fiche famille' : `${i + 1} / ${n}`}</span>
+        <button className="btn" onClick={() => setSomOpen(!somOpen)} aria-expanded={somOpen}>Sommaire</button>
+        <button className="btn" onClick={() => go(0)}>Début</button>
+      </header>
+
+      {somOpen && (
+        <nav className="som" aria-label="Sommaire">
+          {slides.map((s, k) => (
+            <button key={s.title} aria-current={!family && k === i} onClick={() => { go(k); setSomOpen(false); }}>
+              {k + 1}. {s.title}
+            </button>
+          ))}
+        </nav>
+      )}
+
+      <main className="stage">
+        <div className="frame" data-decoration={(family ? families.indexOf(family) : i) % 3} onClick={() => setPop(null)}>
+          <Current openPop={togglePop} goTo={go} />
+          {pop && (
+            ['farid', 'kader', 'jn'].includes(pop) ? (
+              <div className="pop-page" role="dialog" aria-label={POPS[pop].t} onClick={(e) => e.stopPropagation()}>
+                <button className="pop-page-close" onClick={() => setPop(null)} aria-label="Fermer">×</button>
+                <p className="kicker">Comment on intervient</p>
+                <h2>{POPS[pop].t}</h2>
+                <div className="pop-page-person">
+                  <div className="pop-page-person-copy">
+                    <p className="pop-page-lead">{pop === 'farid'
+                      ? 'Votre premier contact chez nous. Farid comprend votre besoin, clarifie les priorités et vous accompagne vers la bonne solution.'
+                      : pop === 'kader'
+                        ? 'Kader intervient en journée sur le cloud, la data, les outils et les assistants IA, avec une approche concrète et pédagogique.'
+                        : 'Responsable technique, Jean Nicolas Isoard intervient le soir et le samedi pour les projets et les situations qui demandent un suivi dédié.'}</p>
+                    <span className="pop-page-hint">Photo à ajouter dans cet espace.</span>
+                  </div>
+                  <div className="pop-page-photo">
+                    <img
+                      src={pop === 'farid' ? '/farid.jpeg' : pop === 'kader' ? '/kader.JPG' : '/jn.png'}
+                      alt={`Portrait de ${POPS[pop].t}`}
+                    />
+                  </div>
+                </div>
+                <span className="pop-page-hint">Cliquez sur × ou appuyez sur Échap pour revenir à la présentation.</span>
+              </div>
+            ) : (
+              <div className="pop" role="dialog" onClick={(e) => e.stopPropagation()}>
+                <button className="px" onClick={() => setPop(null)} aria-label="Fermer">×</button>
+                <h4>{POPS[pop].t}</h4>
+                {POPS[pop].b && <p>{POPS[pop].b}</p>}
+                {POPS[pop].l && <ul>{POPS[pop].l.map((x) => <li key={x}>{x}</li>)}</ul>}
+              </div>
+            )
+          )}
+        </div>
+      </main>
+
+      {!family && <footer className="dfoot">
+        <button className="nv" onClick={() => go(i - 1)} disabled={i === 0} aria-label="Diapositive précédente">‹</button>
+        <div className="dots">
+          {slides.map((s, k) => (
+            <button key={s.title} onClick={() => go(k)} aria-label={s.title} aria-current={k === i} />
+          ))}
+        </div>
+        <button className="nv" onClick={() => go(i + 1)} disabled={i === n - 1} aria-label="Diapositive suivante">›</button>
+      </footer>}
+    </div>
+  );
+}
