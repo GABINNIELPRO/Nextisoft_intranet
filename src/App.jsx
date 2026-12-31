@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { families, slides } from './slides.jsx';
-import { POPS } from './data.js';
+import { POPS, PROFILES, AUDITS } from './data.js';
 
 export default function App() {
   const [i, setI] = useState(() => window.location.hash.startsWith('#/familles/') ? slides.findIndex((s) => s.title === 'Les cinq familles') : 0);
@@ -73,23 +73,61 @@ export default function App() {
         <div className="frame" data-decoration={(family ? families.indexOf(family) : i) % 3} onClick={() => setPop(null)}>
           <Current openPop={togglePop} goTo={go} />
           {pop && (
-            ['farid', 'kader', 'jn'].includes(pop) ? (
-              <div className="pop-page" role="dialog" aria-label={POPS[pop].t} onClick={(e) => e.stopPropagation()}>
+            AUDITS[pop] ? (
+              <div key={pop} className="pop-page audit-page" role="dialog" aria-label={AUDITS[pop].t} onClick={(e) => e.stopPropagation()}>
+                <button className="pop-page-close" onClick={() => setPop(null)} aria-label="Fermer">×</button>
+                <p className="kicker">Notre accompagnement</p>
+                <h2>{AUDITS[pop].t}</h2>
+                <p className="pop-page-lead">{AUDITS[pop].lead}</p>
+                <div className="audit-facts">
+                  {AUDITS[pop].facts.map(([big, small, link, tone]) => {
+                    const Tag = link ? 'button' : 'div';
+                    return (
+                      <Tag key={small} className={`${link ? 'audit-fact-link ' : ''}${tone ? `tone-${tone}` : ''}`} onClick={link ? () => setPop(link) : undefined}>
+                        <strong>{big}{link ? ' +' : ''}</strong><span>{small}</span>
+                      </Tag>
+                    );
+                  })}
+                </div>
+                <div className="audit-cols">
+                  <section>
+                    <h3>{AUDITS[pop].scopeTitle || 'Ce que nous regardons'}</h3>
+                    <ul>{AUDITS[pop].scope.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </section>
+                  <section>
+                    <h3>{AUDITS[pop].deliverTitle || 'Ce que vous recevez'}</h3>
+                    <ul>{AUDITS[pop].deliver.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </section>
+                </div>
+                {AUDITS[pop].back && <button className="back" onClick={() => setPop(AUDITS[pop].back)}>← Retour à l’audit flash</button>}
+                {!AUDITS[pop].back && (
+                  <nav className="audit-nav" aria-label="Autres audits">
+                    {['audit-flash', 'audit-complet', 'audit-securite', 'audit-pentest'].map((k) => (
+                      <button key={k} className={k === pop ? 'is-current' : undefined} onClick={() => setPop(k)} aria-current={k === pop}>{AUDITS[k].t}</button>
+                    ))}
+                  </nav>
+                )}
+                <span className="pop-page-hint">Cliquez sur × ou appuyez sur Échap pour revenir à la présentation.</span>
+              </div>
+            ) : ['farid', 'kader', 'jn'].includes(pop) ? (
+              <div key={pop} className="pop-page profile-page" role="dialog" aria-label={POPS[pop].t} onClick={(e) => e.stopPropagation()}>
                 <button className="pop-page-close" onClick={() => setPop(null)} aria-label="Fermer">×</button>
                 <p className="kicker">Comment on intervient</p>
                 <h2>{POPS[pop].t}</h2>
                 <div className="pop-page-person">
                   <div className="pop-page-person-copy">
+                    <span className="profile-role">{PROFILES[pop].role}</span>
                     <p className="pop-page-lead">{pop === 'farid'
                       ? 'Votre premier contact chez nous. Farid comprend votre besoin, clarifie les priorités et vous accompagne vers la bonne solution.'
                       : pop === 'kader'
-                        ? 'Kader intervient en journée sur le cloud, la data, les outils et les assistants IA, avec une approche concrète et pédagogique.'
-                        : 'Responsable technique, Jean Nicolas Isoard intervient le soir et le samedi pour les projets et les situations qui demandent un suivi dédié.'}</p>
-                    <span className="pop-page-hint">Photo à ajouter dans cet espace.</span>
+                        ? 'Ingénieur cloud, Gabin Niel intervient sur le cloud, la data, les outils et les assistants IA, avec une approche concrète et pédagogique.'
+                        : 'Ingénieur réseau et responsable technique, Jean Nicolas Isoard intervient sur les projets et les situations qui demandent un suivi dédié.'}</p>
+                    <ul className="profile-points">{PROFILES[pop].points.map((x) => <li key={x}>{x}</li>)}</ul>
+                    <div className="profile-tags">{PROFILES[pop].tags.map((x) => <span key={x}>{x}</span>)}</div>
                   </div>
                   <div className="pop-page-photo">
                     <img
-                      src={pop === 'farid' ? '/farid.jpeg' : pop === 'kader' ? '/kader.JPG' : '/jn.png'}
+                      src={pop === 'farid' ? '/farid.jpeg' : pop === 'kader' ? '/gabin.png' : '/jn.png'}
                       alt={`Portrait de ${POPS[pop].t}`}
                     />
                   </div>

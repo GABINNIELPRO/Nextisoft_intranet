@@ -1,3 +1,4 @@
+import { FRANCE_PATH } from './franceMap.js';
 import { Fragment, useState } from 'react';
 import { ILL_SVG } from './data.js';
 
@@ -55,7 +56,7 @@ const FAMILLES = [
   },
 ];
 
-const HUB = 4; // index de la diapositive « Les cinq familles »
+const HUB = 6; // index de la diapositive « Les cinq familles »
 
 const Mark = () => (
   <span className="mk">
@@ -284,6 +285,12 @@ function Famille({ f, k, goTo }) {
     <div className={`sl famille-slide${isCyber ? ' cyber-family' : ''}${isCloud ? ' cloud-family' : ''}${isSupport ? ' support-family' : ''}${isNetwork ? ' network-family' : ''}${isBackup ? ' backup-family' : ''}`}>
       <p className="kicker">Famille {k + 1} sur 5</p>
       <h2>{f.t}</h2>
+      {isCloud && (
+        <span className="fr-badge">
+          <svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055a4" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#ef4135" /></svg>
+          Cloud français
+        </span>
+      )}
       <p className="lead">« {f.besoin} »</p>
       <div className="fam">
         {isNetwork ? (
@@ -375,10 +382,12 @@ function Famille({ f, k, goTo }) {
 
 function Steps({ openPop }) {
   const [contactOpen, setContactOpen] = useState(false);
+  const [openSteps, setOpenSteps] = useState({});
+  const toggleStep = (k) => setOpenSteps((s) => ({ ...s, [k]: !s[k] }));
   const team = [
     ['F', 'Farid', 'Votre interlocuteur commercial', 'farid'],
-    ['K', 'Kader', 'Interventions en journée, cloud, data et IA', 'kader'],
-    ['JNI', 'Jean Nicolas Isoard', 'Responsable technique, le soir et le samedi', 'jn'],
+    ['G', 'Gabin Niel', 'Ingénieur cloud, data et IA', 'kader'],
+    ['JNI', 'Jean Nicolas Isoard', 'Ingénieur réseau et responsable technique', 'jn'],
   ];
   return (
     <div className="sl intervention">
@@ -410,10 +419,30 @@ function Steps({ openPop }) {
           <div className="intervention-step">
             <span className="step-number">02</span>
             <div><h3>Nous diagnostiquons</h3><p>À distance d’abord : la plupart des soucis se règlent sans déplacement.</p></div>
+            <button className="hs" onClick={() => toggleStep('diag')} aria-expanded={!!openSteps.diag} aria-controls="step-diag" aria-label="Voir le détail du diagnostic">
+              {openSteps.diag ? '−' : '+'}
+            </button>
+            <div id="step-diag" className={`step-more${openSteps.diag ? ' is-open' : ''}`}>
+              <ul>
+                <li>Prise en main à distance et analyse de l’incident</li>
+                <li>Vérification du poste, du réseau et des sauvegardes concernés</li>
+                <li>Cause identifiée et solution proposée avant toute intervention sur site</li>
+              </ul>
+            </div>
           </div>
           <div className="intervention-step">
             <span className="step-number">03</span>
             <div><h3>Nous résolvons et suivons</h3><p>Sur site si besoin, puis un compte rendu clair après l’intervention.</p></div>
+            <button className="hs" onClick={() => toggleStep('suivi')} aria-expanded={!!openSteps.suivi} aria-controls="step-suivi" aria-label="Voir le détail de la résolution et du suivi">
+              {openSteps.suivi ? '−' : '+'}
+            </button>
+            <div id="step-suivi" className={`step-more${openSteps.suivi ? ' is-open' : ''}`}>
+              <ul>
+                <li>Dépannage à distance d’abord, déplacement sur place si besoin</li>
+                <li>Compte rendu après chaque intervention</li>
+                <li>Surveillance à distance et suivi des sauvegardes dans la durée</li>
+              </ul>
+            </div>
           </div>
         </div>
         <aside className="intervention-promise">
@@ -424,7 +453,7 @@ function Steps({ openPop }) {
         </aside>
       </div>
       <div className="intervention-team">
-        <span className="team-label">Une équipe, pas une hotline</span>
+        <span className="team-label">Notre équipe</span>
         <div className="team">
           {team.map(([av, nom, role, key]) => (
             <div key={nom}>
@@ -442,39 +471,44 @@ function Steps({ openPop }) {
 
 function Comparison() {
   const rows = [
-    ['Prise en charge à distance', 'Dans la journée ouvrée', 'Sous 48 h ouvrées', 'Sous 24 h ouvrées', 'Sous 72 h ouvrées', 'Sous 48 h ouvrées', 'Sous 24 h ouvrées'],
-    ['Intervention sur site', 'Sous 48 h ouvrées', 'Sur rendez-vous', 'Selon disponibilité', 'Sur devis', 'Sur rendez-vous', 'Selon contrat'],
-    ['Soir et samedi', 'Interventions possibles', 'Non proposé', 'Sur devis', 'Non proposé', 'En option', 'Sur devis'],
-    ['Infrastructure et outils', 'Un même interlocuteur', 'Infrastructure uniquement', 'Selon partenaire', 'Infrastructure uniquement', 'Selon contrat', 'Selon partenaire'],
-    ['Accès et documentation', 'À votre nom', 'Sur demande', 'Selon contrat', 'Sur demande', 'Selon contrat', 'Sur demande'],
-    ['Audit flash', 'Gratuit (< 10 postes)', 'Sur devis', 'Payant', 'Sur devis', 'Payant', 'Sur devis'],
-    ['Suivi des sauvegardes', 'Surveillance à distance', 'En option', 'Selon contrat', 'Sur demande', 'En option', 'Selon contrat'],
-    ['Compte rendu', 'Après intervention', 'Sur demande', 'Selon contrat', 'Sur demande', 'Après intervention', 'Selon contrat'],
+    ['Cybersécurité', 'Oui', 'Incluse dans les packs', 'Oui (SOC/MDR)', 'Oui (SOC 24/7)', 'Oui (pare-feu)', 'Conseils', 'Oui (audit, EDR)'],
+    ['Microsoft 365', 'Oui', 'Oui', 'Oui (cœur de l’offre)', 'Non mentionné', 'Oui', 'Dépannage', 'Messagerie'],
+    ['Infogérance', 'Oui', 'Oui (packs)', 'Postes Windows et M365', 'Oui', 'Oui (packs)', 'Dépannage', 'Maintenance'],
+    ['Sauvegardes', 'Oui', 'Oui', 'En option (M365)', 'Oui', 'Oui', 'Non mentionné', 'Oui'],
+    ['Cloud et hébergement', 'Oui, français', 'Via un partenaire', 'Non mentionné', 'Oui', 'Oui', 'Non mentionné', 'Non mentionné'],
+    ['Réseau et wifi', 'Oui', 'Non mentionné', 'Non mentionné', 'Pare-feu', 'Réseau géré', 'Non mentionné', 'Pare-feu'],
+    ['IA, chatbot et agents', 'Oui, souverains et français', 'IA souveraine', 'Non mentionné', 'Assistant de support', 'Non mentionné', 'Non mentionné', 'Non mentionné'],
+    ['Applications sur mesure', 'Oui', 'Non mentionné', 'Non mentionné', 'Non mentionné', 'Non mentionné', 'Non mentionné', 'Non mentionné'],
+    ['Un seul interlocuteur', 'Réseau, cloud et outils', 'Infrastructure', 'M365 et postes', 'Infrastructure', 'Infrastructure', 'Dépannage', 'Sécurité et réseau'],
+    ['Audit flash', 'Gratuit (< 10 postes)', 'Gratuit', 'Payant (500 €)', 'Gratuit', 'Gratuit', 'Non mentionné', 'Proposé'],
+    ['Prise en charge à distance', 'Dans la journée ouvrée', 'Hotline illimitée', 'Sous 1 jour ouvré', 'Rappel sous 2 h', 'Sous 20 min', 'Non mentionné', 'Rappel dans la journée'],
+    ['Intervention sur site', 'Sous 48 h ouvrées', 'Visites préventives', '8 h par an', 'Non précisé', 'Si nécessaire', 'Locale', 'Non précisé'],
   ];
 
   return (
     <div className="sl comparison">
       <p className="kicker">Comparer les accompagnements</p>
       <h2>Nextisoft et les autres offres</h2>
-      <p className="comparison-note">Entreprises et données concurrentes fictives, à remplacer avant diffusion.</p>
+      <p className="comparison-note">Données concurrentes issues de leurs sites publics, à vérifier avant diffusion.</p>
       <div className="comparison-frame">
         <table className="comparison-table">
           <thead>
             <tr>
               <th scope="col">Critères</th>
               <th scope="col">Nextisoft</th>
-              <th scope="col">Entreprise A<br /><small>Fictive</small></th>
-              <th scope="col">Entreprise B<br /><small>Fictive</small></th>
-              <th scope="col">Entreprise C<br /><small>Fictive</small></th>
-              <th scope="col">Entreprise D<br /><small>Fictive</small></th>
-              <th scope="col">Entreprise E<br /><small>Fictive</small></th>
+              <th scope="col">Orion Solution</th>
+              <th scope="col">Vernam</th>
+              <th scope="col">Odyssix</th>
+              <th scope="col">Le 16 Solution</th>
+              <th scope="col">Clay Systems</th>
+              <th scope="col">ASURi</th>
             </tr>
           </thead>
           <tbody>
             {rows.map(([criterion, ...values]) => (
               <tr key={criterion}>
                 <th scope="row">{criterion}</th>
-                {values.map((value, index) => <td key={index}>{value}</td>)}
+                {values.map((value, index) => <td key={index} className={/^Non /.test(value) ? 'absent' : undefined}>{value}</td>)}
               </tr>
             ))}
           </tbody>
@@ -584,14 +618,16 @@ function CyberStats() {
   );
 }
 
-function CyberCosts() {
+function CyberCosts({ openPop }) {
   return (
     <div className="sl protection-slide">
       <p className="kicker">Un plan adapté à votre entreprise</p>
       <h2>Notre protection</h2>
       <section className="protection-panel">
-        <div className="cost-row"><span>Audit flash (&lt; 10 postes)</span><b>Gratuit</b></div>
-        <div className="cost-row"><span>Audit complet, sauvegarde, sécurité, infogérance</span><b>Sur devis</b></div>
+        <button className="cost-row cost-link" onClick={(e) => { e.stopPropagation(); openPop('audit-flash'); }} aria-label="Voir le détail de l’audit flash"><span>Audit flash (&lt; 10 postes) · demi-journée</span><b>Gratuit +</b></button>
+        <button className="cost-row cost-link" onClick={(e) => { e.stopPropagation(); openPop('audit-complet'); }} aria-label="Voir le détail de l’audit complet"><span>Audit complet, sauvegarde, sécurité, infogérance · 1 à 2 jours</span><b>Sur devis +</b></button>
+        <button className="cost-row cost-link" onClick={(e) => { e.stopPropagation(); openPop('audit-securite'); }} aria-label="Voir le détail de l’audit de sécurité"><span>Audit de sécurité sans intrusion</span><b>Sur devis +</b></button>
+        <button className="cost-row cost-link" onClick={(e) => { e.stopPropagation(); openPop('audit-pentest'); }} aria-label="Voir le détail du pentest"><span>Pentest, avec un partenaire spécialisé</span><b>Sur devis +</b></button>
         <p>Nous chiffrons selon votre parc, vos usages et le niveau de risque. Pas de tarif standard qui ferait payer la même chose à toutes les entreprises.</p>
       </section>
       <Foot>Un plan de protection adapté à votre entreprise</Foot>
@@ -610,7 +646,7 @@ const OFFRE_PAGES = [
       'Plan d’action priorisé, chiffrable point par point',
     ],
     behind: 'Audit d’arrivée. Ponctuel. Porte d’entrée vers les autres offres.',
-    model: 'Audit flash gratuit : une demi-journée, moins de 10 postes. Audit complet payant, déduit du premier projet si vous signez.',
+    model: 'Audit flash gratuit : une demi-journée, moins de 10 postes. Audit complet payant : 1 à 2 jours, déduit du premier projet si vous signez.',
     
   },
   {
@@ -669,14 +705,14 @@ const OFFRE_PAGES = [
     points: [
       'Automatisations et petits outils internes',
       'Tableaux de bord simples à suivre',
-      'Assistants IA conçus avec Kader',
+      'Assistants IA conçus avec Gabin Niel',
     ],
     behind: 'Une offre complémentaire, proposée selon vos besoins, en dehors de la vitrine principale.',
     model: 'Projet sur mesure, sur devis.',
   },
 ];
 
-function OffrePage({ offre }) {
+function OffrePage({ offre, openPop }) {
   return (
     <div className={`sl offre ${offre.n === '01' ? 'audit-offre' : ''}`}>
       <div className="offre-head">
@@ -693,13 +729,50 @@ function OffrePage({ offre }) {
             <h3>Ce que vous obtenez</h3>
             <div className="audit-path">
               <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M 17 58 C 30 58, 34 40, 50 40 S 67 22, 83 22" />
+                <path pathLength="1" d="M 17 58 C 30 58, 34 40, 50 40 S 67 22, 83 22" />
               </svg>
               <ol>
                 {offre.points.map((point, index) => (
-                  <li key={point}>
-                    <span className="audit-step-number">{index + 1}</span>
-                    <span>{point}</span>
+                  <li
+                    key={point}
+                    className={index === 1 ? 'is-link' : undefined}
+                    {...(index === 1 ? {
+                      role: 'button',
+                      tabIndex: 0,
+                      'aria-label': 'Voir l’explication des couleurs du rapport',
+                      onClick: (e) => { e.stopPropagation(); openPop('rapport'); },
+                      onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPop('rapport'); } },
+                    } : {})}
+                  >
+                    <span className="audit-step-head">
+                      <span className="audit-step-number">{index + 1}</span>
+                      {index === 0 && (
+                        <span className="audit-levels audit-icon" role="img" aria-label="Inventaire">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4h6v3H9zM8.5 12l1.5 1.5 2.5-3M14 12.5h2.5M8.5 17.5l1.5 1.5 2.5-3M14 17.5h2.5" /></svg>
+                        </span>
+                      )}
+                      {index === 1 && (
+                        <span className="audit-levels" role="img" aria-label="Niveaux vert, orange, rouge"><i /><i /><i /></span>
+                      )}
+                      {index === 2 && (
+                        <span className="audit-levels audit-icon" role="img" aria-label="Plan d’action chiffré">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 6h9M5 12h6M5 18h4" /><path d="M18 8v9M16 15l2 2 2-2" /></svg>
+                          <b>€</b>
+                        </span>
+                      )}
+                    </span>
+                    {index === 0 ? (
+                      <span>
+                        <button type="button" className="audit-inline-link" onClick={(e) => { e.stopPropagation(); openPop('audit-flash'); }}>Audit flash</button>
+                        {', '}
+                        <button type="button" className="audit-inline-link" onClick={(e) => { e.stopPropagation(); openPop('audit-complet'); }}>complet</button>
+                        {', '}
+                        <button type="button" className="audit-inline-link" onClick={(e) => { e.stopPropagation(); openPop('audit-securite'); }}>sécurité</button>
+                        {' ou '}
+                        <button type="button" className="audit-inline-link" onClick={(e) => { e.stopPropagation(); openPop('audit-pentest'); }}>pentest</button>
+                        {' : '}{point.charAt(0).toLowerCase() + point.slice(1)}
+                      </span>
+                    ) : <span>{point}</span>}
                   </li>
                 ))}
               </ol>
@@ -723,11 +796,69 @@ function OffrePage({ offre }) {
   );
 }
 
+function Location() {
+  return (
+    <div className="sl location">
+      <div className="loc-text">
+        <p className="kicker">Où nous trouver</p>
+        <h2>Basés à Rouen, au plus près de vous.</h2>
+        <p className="lead">Nous intervenons sur site à moins de 100 km de Rouen, Le Havre compris, et à distance partout en France.</p>
+      </div>
+      <svg className="loc-map" viewBox="0 0 490 660" role="img" aria-label="Carte de France : Nextisoft est situé à Rouen">
+        <path d={FRANCE_PATH} className="loc-fr" />
+        <circle cx="286" cy="116" r="60" className="loc-zone" />
+        <circle cx="286" cy="116" r="7" className="loc-dot" />
+        <circle cx="286" cy="116" r="7" className="loc-pulse" />
+        <text x="300" y="100" className="loc-label">Rouen</text>
+      </svg>
+    </div>
+  );
+}
+
+function Compare({goTo}) {
+  const sans = [
+    ['65 €', 'de l’heure en moyenne', 'Dépannage à chaque panne · 29 % des victimes subissent une interruption', 'Copeps, 2026'],
+    ['400 à 700 €', 'par jour', 'Intervention en régie quand les pannes se répètent', 'La Fabrique du Net, 2026'],
+    ['750 à 5 000 €', 'HT', 'Audit seul · 77 % des TPE-PME dépensent moins de 2 000 € par an en sécurité', 'Plateya, Ayinedjimi, 2026'],
+    ['60 %', 'récupèrent leurs données', 'Après paiement d’une rançon, pour 16 % de destructions de données', 'Hiscox, 2025'],
+  ];
+  const avec = [
+    ['40 à 90 €', 'par poste et par mois', 'Suivi au forfait, un seul interlocuteur · coût connu d’avance', 'La Fabrique du Net, 2026'],
+    ['12 à 19 €', 'par poste et par mois', 'Supervision et maintenance à distance seule', 'InfoSwitch, 2026'],
+    ['Remboursé', 'sur la 1re prestation', 'Audit pour savoir où vous en êtes', 'Décision Nextisoft'],
+    ['6 €', 'par poste et par mois', 'Sauvegarde de poste (dès 71 € par an) · 3 copies, risque réduit', 'Hackceleration, 2026'],
+  ];
+  const rows = (l) => l.map(([n, u, t, src]) => (
+    <li key={t}><strong>{n}</strong><em>{u}</em><span>{t}</span><small>{src}</small></li>
+  ));
+  const next = () => goTo(slides.findIndex((x) => x.title === 'Prochaine étape'));
+  return (
+    <div className="sl compare">
+      <p className="kicker">Ce que ça vous coûte</p>
+      <h2>Subir chaque panne, ou savoir ce que l’on paie.</h2>
+      <div className="cmp-cols">
+        <div className="cmp-col cmp-sans">
+          <h3>Sans protection</h3>
+          <ul>{rows(sans)}</ul>
+        </div>
+        <div className="cmp-col cmp-avec">
+          <h3>Avec Nextisoft</h3>
+          <ul>{rows(avec)}</ul>
+        </div>
+      </div>
+      <p className="cmp-src">Prix HT du marché, donnés à titre d’ordre de grandeur : ce ne sont pas encore nos tarifs. Pourcentages : Cybermalveillance.gouv.fr, baromètre TPE-PME 2025. Le risque est réduit, jamais supprimé.</p>
+      <button className="cmp-cta" onClick={(e) => { e.stopPropagation(); next(); }}>Demander un audit</button>
+    </div>
+  );
+}
+
 export const slides = [
   { title: 'Présentation', Component: Presentation },
+  { title: 'Où nous trouver', Component: Location },
   { title: 'Le coût du risque cyber', Component: CyberStats },
+  { title: 'Sans ou avec accompagnement', Component: Compare },
   { title: 'Notre protection', Component: CyberCosts },
-  { title: OFFRE_PAGES[0].title, Component: () => <OffrePage offre={OFFRE_PAGES[0]} /> },
+  { title: OFFRE_PAGES[0].title, Component: (props) => <OffrePage offre={OFFRE_PAGES[0]} {...props} /> },
   { title: 'Les cinq familles', Component: Familles },
   { title: 'Comment on intervient', Component: Steps },
   { title: 'Comparatif des offres', Component: Comparison },
