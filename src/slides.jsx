@@ -489,7 +489,6 @@ function Comparison() {
     <div className="sl comparison">
       <p className="kicker">Comparer les accompagnements</p>
       <h2>Nextisoft et les autres offres</h2>
-      <p className="comparison-note">Données concurrentes issues de leurs sites publics, à vérifier avant diffusion.</p>
       <div className="comparison-frame">
         <table className="comparison-table">
           <thead>
@@ -514,7 +513,6 @@ function Comparison() {
           </tbody>
         </table>
       </div>
-      <Foot>Une comparaison à personnaliser</Foot>
     </div>
   );
 }
