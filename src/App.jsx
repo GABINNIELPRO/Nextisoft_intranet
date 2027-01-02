@@ -21,6 +21,10 @@ export default function App() {
   const togglePop = (k) => setPop((p) => (p === k ? null : k));
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [i, hash, pop]);
+
+  useEffect(() => {
     const onHashChange = () => {
       const nextHash = window.location.hash;
       setHash(nextHash);
@@ -53,7 +57,7 @@ export default function App() {
   return (
     <div className="deck">
       <header className="dbar">
-        <b className="app-brand">Présentation client <img src="/nextisoft.webp" alt="Nextisoft" /></b>
+        <b className="app-brand"><span className="app-title">Présentation client</span> <img src="/nextisoft.webp" alt="Nextisoft" /></b>
         <span className="count">{family ? 'Fiche famille' : `${i + 1} / ${n}`}</span>
         <button className="btn" onClick={() => setSomOpen(!somOpen)} aria-expanded={somOpen}>Sommaire</button>
         <button className="btn" onClick={() => go(0)}>Début</button>

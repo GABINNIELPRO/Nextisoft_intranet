@@ -246,8 +246,7 @@ function Audit() {
 function Familles() {
   return (
     <div className="sl famille-hub">
-      <h2>On propose 5 familles de services</h2>
-      <p className="lead">Touchez une famille pour voir ce qu’elle comprend.</p>
+      <h2>5 compétences clés au service de vos projets</h2>
       <div className="tiles">
         {FAMILLES.map((f, k) => (
           <a
@@ -381,9 +380,8 @@ function Famille({ f, k, goTo }) {
 }
 
 function Steps({ openPop }) {
-  const [contactOpen, setContactOpen] = useState(false);
-  const [openSteps, setOpenSteps] = useState({});
-  const toggleStep = (k) => setOpenSteps((s) => ({ ...s, [k]: !s[k] }));
+  const [openStep, setOpenStep] = useState(null);
+  const toggleStep = (k) => setOpenStep((s) => (s === k ? null : k));
   const team = [
     ['F', 'Farid', 'Votre interlocuteur commercial', 'farid'],
     ['G', 'Gabin Niel', 'Ingénieur cloud, data et IA', 'kader'],
@@ -404,10 +402,10 @@ function Steps({ openPop }) {
           <div className="intervention-step">
             <span className="step-number">01</span>
             <div><h3>Vous nous contactez</h3><p>Par ticket ou message. Chaque demande est tracée et qualifiée.</p></div>
-            <button className="hs" onClick={() => setContactOpen(!contactOpen)} aria-expanded={contactOpen} aria-controls="contact-details" aria-label="Voir les moyens de nous contacter">
-              {contactOpen ? '−' : '+'}
+            <button className="hs" onClick={() => toggleStep('contact')} aria-expanded={openStep === 'contact'} aria-controls="step-contact" aria-label="Voir les moyens de nous contacter">
+              {openStep === 'contact' ? '−' : '+'}
             </button>
-            <div id="contact-details" className={`contact-details${contactOpen ? ' is-open' : ''}`} aria-hidden={!contactOpen}>
+            <div id="step-contact" className={`step-panel${openStep === 'contact' ? ' is-open' : ''}`} aria-hidden={openStep !== 'contact'}>
               <strong className="contact-heading">Deux façons de nous joindre</strong>
               <p>Expliquez votre besoin : nous qualifions et traçons la demande.</p>
               <div className="contact-options">
@@ -419,10 +417,10 @@ function Steps({ openPop }) {
           <div className="intervention-step">
             <span className="step-number">02</span>
             <div><h3>Nous diagnostiquons</h3><p>À distance d’abord : la plupart des soucis se règlent sans déplacement.</p></div>
-            <button className="hs" onClick={() => toggleStep('diag')} aria-expanded={!!openSteps.diag} aria-controls="step-diag" aria-label="Voir le détail du diagnostic">
-              {openSteps.diag ? '−' : '+'}
+            <button className="hs" onClick={() => toggleStep('diag')} aria-expanded={openStep === 'diag'} aria-controls="step-diag" aria-label="Voir le détail du diagnostic">
+              {openStep === 'diag' ? '−' : '+'}
             </button>
-            <div id="step-diag" className={`step-more${openSteps.diag ? ' is-open' : ''}`}>
+            <div id="step-diag" className={`step-panel${openStep === 'diag' ? ' is-open' : ''}`} aria-hidden={openStep !== 'diag'}>
               <ul>
                 <li>Prise en main à distance et analyse de l’incident</li>
                 <li>Vérification du poste, du réseau et des sauvegardes concernés</li>
@@ -433,10 +431,10 @@ function Steps({ openPop }) {
           <div className="intervention-step">
             <span className="step-number">03</span>
             <div><h3>Nous résolvons et suivons</h3><p>Sur site si besoin, puis un compte rendu clair après l’intervention.</p></div>
-            <button className="hs" onClick={() => toggleStep('suivi')} aria-expanded={!!openSteps.suivi} aria-controls="step-suivi" aria-label="Voir le détail de la résolution et du suivi">
-              {openSteps.suivi ? '−' : '+'}
+            <button className="hs" onClick={() => toggleStep('suivi')} aria-expanded={openStep === 'suivi'} aria-controls="step-suivi" aria-label="Voir le détail de la résolution et du suivi">
+              {openStep === 'suivi' ? '−' : '+'}
             </button>
-            <div id="step-suivi" className={`step-more${openSteps.suivi ? ' is-open' : ''}`}>
+            <div id="step-suivi" className={`step-panel${openStep === 'suivi' ? ' is-open' : ''}`} aria-hidden={openStep !== 'suivi'}>
               <ul>
                 <li>Dépannage à distance d’abord, déplacement sur place si besoin</li>
                 <li>Compte rendu après chaque intervention</li>
@@ -488,7 +486,8 @@ function Comparison() {
   return (
     <div className="sl comparison">
       <p className="kicker">Comparer les accompagnements</p>
-      <h2>Nextisoft et les autres offres</h2>
+      <h2>Tableau comparatif</h2>
+      <p className="comparison-hint">Faites glisser le tableau pour voir toutes les offres →</p>
       <div className="comparison-frame">
         <table className="comparison-table">
           <thead>
@@ -513,6 +512,54 @@ function Comparison() {
           </tbody>
         </table>
       </div>
+    </div>
+  );
+}
+
+/* Descriptions proposées, à confirmer avant usage client. */
+const CLIENTS = [
+  {
+    name: 'One Element',
+    id: 'one-element',
+    logo: '/one-element.png',
+    famille: 'Cloud',
+    fait: ['Migration de la messagerie et des fichiers vers Microsoft 365', 'Accès à distance et noms de domaine à leur nom'],
+  },
+  {
+    name: 'Stryde',
+    id: 'stryde',
+    logo: '/stryde.png',
+    famille: 'Cybersécurité',
+    fait: ['Double authentification et protection EDR des postes', 'Sensibilisation de l’équipe au phishing'],
+  },
+  {
+    name: 'L’Arène',
+    id: 'arene',
+    logo: '/arène.png',
+    famille: 'Réseau',
+    fait: ['Wi-Fi invités séparé du réseau de l’équipe', 'Baie et câblage remis au propre et documentés'],
+  },
+];
+
+function Clients() {
+  return (
+    <div className="sl clients">
+      <p className="kicker">Nos clients</p>
+      <h2>Quelques exemples</h2>
+      <div className="clients-grid">
+        {CLIENTS.map((c) => (
+          <section key={c.id}>
+            <div className={`client-logo ${c.id}`}>
+              <img src={c.logo} alt={c.name} />
+            </div>
+            <div className="client-body">
+              <span className="client-family">{c.famille}</span>
+              <ul>{c.fait.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          </section>
+        ))}
+      </div>
+      <Foot>Exemples à confirmer</Foot>
     </div>
   );
 }
@@ -547,26 +594,6 @@ function Next() {
         </section>
       </div>
       <Foot>Votre interlocuteur : Farid</Foot>
-    </div>
-  );
-}
-
-function Feedback() {
-  return (
-    <div className="sl feedback">
-      <div className="feedback-mark"><Mark /></div>
-      <div className="feedback-main">
-        <p className="kicker">À vous la parole</p>
-        <h2>Qu’en pensez-vous&nbsp;?</h2>
-        <p className="lead">Qu’est-ce qui vous semble le plus utile pour votre entreprise aujourd’hui&nbsp;?</p>
-        <div className="feedback-options">
-          <div><span>01</span><b>Ce qui vous rassure</b><small>Les risques que vous voulez réduire</small></div>
-          <div><span>02</span><b>Ce qui vous manque</b><small>Le sujet prioritaire à traiter</small></div>
-          <div><span>03</span><b>La prochaine étape</b><small>Audit, projet ou accompagnement</small></div>
-        </div>
-      </div>
-      <div className="feedback-cta">Parlons-en<br /><b>simplement.</b></div>
-      <Foot>Merci pour votre attention</Foot>
     </div>
   );
 }
@@ -802,7 +829,7 @@ function Location() {
         <h2>Basés à Rouen, au plus près de vous.</h2>
         <p className="lead">Nous intervenons sur site à moins de 100 km de Rouen, Le Havre compris, et à distance partout en France.</p>
       </div>
-      <svg className="loc-map" viewBox="0 0 490 660" role="img" aria-label="Carte de France : Nextisoft est situé à Rouen">
+      <svg className="loc-map" viewBox="0 0 690 660" role="img" aria-label="Carte de France : Nextisoft est situé à Rouen">
         <path d={FRANCE_PATH} className="loc-fr" />
         <circle cx="286" cy="116" r="60" className="loc-zone" />
         <circle cx="286" cy="116" r="7" className="loc-dot" />
@@ -860,8 +887,8 @@ export const slides = [
   { title: 'Les cinq familles', Component: Familles },
   { title: 'Comment on intervient', Component: Steps },
   { title: 'Comparatif des offres', Component: Comparison },
+  { title: 'Exemples de clients', Component: Clients },
   { title: 'Prochaine étape', Component: Next },
-  { title: 'Qu’en pensez-vous ?', Component: Feedback },
 ];
 
 export const families = FAMILLES.map((f, k) => ({
