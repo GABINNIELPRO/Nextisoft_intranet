@@ -268,7 +268,19 @@ function Familles() {
 }
 
 /* Une fiche par famille, reliée au hub */
-function Famille({ f, k, goTo }) {
+function Famille({ f, k, goTo, openPop }) {
+  const detailButton = (index, label) => (
+    <button
+      type="button"
+      className="fam-open"
+      aria-haspopup="dialog"
+      aria-label={`Voir le détail : ${label}`}
+      onClick={(e) => {
+        e.stopPropagation();
+        openPop(`det:${f.slug}:${index}`);
+      }}
+    />
+  );
   const isCyber = f.t === 'Cybersécurité';
   const isCloud = f.t === 'Cloud';
   const isSupport = f.t === 'Infogérance et support';
@@ -302,6 +314,7 @@ function Famille({ f, k, goTo }) {
                 <li key={x}>
                   <img src={`/Réseau/${networkImages[index]}`} alt="" />
                   <span>{x}</span>
+                  {detailButton(index, x)}
                 </li>
               ))}
             </ol>
@@ -313,6 +326,7 @@ function Famille({ f, k, goTo }) {
                 <li key={x}>
                   <img src={`/infogérance/${supportImages[index]}`} alt="" />
                   <span>{x}</span>
+                  {detailButton(index, x)}
                 </li>
               ))}
             </ol>
@@ -325,6 +339,7 @@ function Famille({ f, k, goTo }) {
                 <li key={x}>
                   <img src={`/cloud/${cloudImages[index]}`} alt="" />
                   <span>{x}</span>
+                  {detailButton(index, x)}
                 </li>
               ))}
             </ol>
@@ -339,6 +354,7 @@ function Famille({ f, k, goTo }) {
                 <li key={x}>
                   <img src={`/cyber/${cyberImages[index]}`} alt="" />
                   <span>{x}</span>
+                  {detailButton(index, x)}
                 </li>
               ))}
             </ol>
@@ -348,12 +364,12 @@ function Famille({ f, k, goTo }) {
             <svg className="backup-map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <path d="M 50 50 L 20 25 M 50 50 L 80 25 M 50 50 L 20 75 M 50 50 L 80 75" />
             </svg>
-            <div className="backup-map-root">Systèmes et sauvegarde</div>
             <ul>
               {f.inc.map((x, index) => (
                 <li key={x}>
                   <img src={`/sauvegarde/${backupImages[index]}`} alt="" />
                   <span>{x}</span>
+                  {detailButton(index, x)}
                 </li>
               ))}
             </ul>

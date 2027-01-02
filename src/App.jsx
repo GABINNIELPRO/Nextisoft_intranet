@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { families, slides } from './slides.jsx';
-import { POPS, PROFILES, AUDITS } from './data.js';
+import { POPS, PROFILES, AUDITS, DETAILS } from './data.js';
 
 export default function App() {
   const [i, setI] = useState(() => window.location.hash.startsWith('#/familles/') ? slides.findIndex((s) => s.title === 'Les cinq familles') : 0);
@@ -53,6 +53,8 @@ export default function App() {
   });
 
   const Current = family ? family.Component : slides[i].Component;
+  const [kind, slug, point] = pop ? pop.split(':') : [];
+  const detail = kind === 'det' ? DETAILS[slug][point] : null;
 
   return (
     <div className="deck">
@@ -77,7 +79,30 @@ export default function App() {
         <div className="frame" data-decoration={(family ? families.indexOf(family) : i) % 3} onClick={() => setPop(null)}>
           <Current openPop={togglePop} goTo={go} />
           {pop && (
-            AUDITS[pop] ? (
+            detail ? (
+              <div key={pop} className="pop-page audit-page detail-page" role="dialog" aria-label={detail.t} onClick={(e) => e.stopPropagation()}>
+                <button className="pop-page-close" onClick={() => setPop(null)} aria-label="Fermer">×</button>
+                <p className="kicker">{families.find((f) => f.slug === slug).title}</p>
+                <h2>{detail.t}</h2>
+                <p className="pop-page-lead">{detail.lead}</p>
+                <div className="audit-cols">
+                  <section>
+                    <h3>Ce que nous faisons</h3>
+                    <ul>{detail.faire.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </section>
+                  <section>
+                    <h3>Ce que ça vous apporte</h3>
+                    <ul>{detail.apport.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </section>
+                </div>
+                <nav className="audit-nav" aria-label="Autres points de cette famille">
+                  {DETAILS[slug].map((d, k) => (
+                    <button key={d.t} className={String(k) === point ? 'is-current' : undefined} onClick={() => setPop(`det:${slug}:${k}`)} aria-current={String(k) === point}>{d.t}</button>
+                  ))}
+                </nav>
+                <span className="pop-page-hint">Cliquez sur × ou appuyez sur Échap pour revenir à la présentation.</span>
+              </div>
+            ) : AUDITS[pop] ? (
               <div key={pop} className="pop-page audit-page" role="dialog" aria-label={AUDITS[pop].t} onClick={(e) => e.stopPropagation()}>
                 <button className="pop-page-close" onClick={() => setPop(null)} aria-label="Fermer">×</button>
                 <p className="kicker">Notre accompagnement</p>

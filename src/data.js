@@ -29,6 +29,140 @@ export const PREUVES = {
   cloud: { pour: 'Ne pas perdre ses données', chiffre: '[coût d’une perte de données : étude à citer]', preuve: '[référence client à ajouter]' },
 };
 
+/* Détail des points de chaque fiche famille : même ordre que `inc` dans slides.jsx */
+export const DETAILS = {
+  cloud: [
+    {
+      t: 'Microsoft 365 et migration',
+      lead: 'Messagerie, fichiers et outils de travail réunis, sans rien perdre au passage.',
+      faire: ['Choix des licences adaptées à chaque utilisateur', 'Création des comptes et des boîtes mail', 'Migration des mails, agendas et fichiers', 'Installation sur les postes et les téléphones'],
+      apport: ['Vos outils accessibles de partout', 'Des licences ajustées : vous payez ce que vous utilisez', 'Une équipe accompagnée à la prise en main'],
+    },
+    {
+      t: 'Serveurs chez un hébergeur français',
+      lead: 'Plus de serveur dans le bureau : nous l’installons chez OVHcloud, une entreprise française du cloud basée à Roubaix.',
+      faire: ['Dimensionnement du serveur selon vos besoins', 'Choix d’un centre de données situé en France', 'Installation, sécurisation et migration', 'Surveillance et mises à jour'],
+      apport: ['Un hébergeur français pour vos données', 'Plus de panne liée au local : coupure, chaleur, vol', 'Une capacité qui évolue avec votre entreprise'],
+    },
+    {
+      t: 'Accès et nom de domaine à votre nom',
+      lead: 'Votre adresse sur internet vous appartient, et les échanges avec votre site sont protégés.',
+      faire: ['Enregistrement du nom de domaine au nom de votre entreprise', 'Mise en place d’un certificat TLS : le cadenas du navigateur', 'Réglage de la messagerie contre l’usurpation (SPF, DKIM, DMARC)', 'Suivi des renouvellements et remise des accès'],
+      apport: ['Vous êtes propriétaire de votre nom de domaine', 'Des échanges chiffrés avec vos visiteurs', 'Vous restez libre de changer de prestataire'],
+    },
+    {
+      t: 'Accompagnement à distance',
+      lead: 'Une question ou un blocage : nous prenons la main à distance, avec votre accord.',
+      faire: ['Prise en main à distance sur le poste concerné', 'Aide sur la messagerie, les fichiers et les accès', 'Ajout ou retrait d’utilisateurs', 'Explications simples à vos équipes'],
+      apport: ['Prise en charge dans la journée ouvrée', 'Pas d’attente d’un déplacement', 'Un interlocuteur qui connaît votre installation'],
+    },
+  ],
+  cybersecurite: [
+    {
+      t: 'Administration de Microsoft 365',
+      lead: 'Chaque compte est créé, réglé et fermé au bon moment.',
+      faire: ['Arrivées : compte, boîte mail et partages prêts le premier jour', 'Départs : accès coupés et données conservées', 'Gestion des boîtes partagées, groupes et équipes Teams', 'Suivi des licences'],
+      apport: ['Aucun ancien compte laissé ouvert', 'Des nouveaux arrivants vite opérationnels', 'Pas de licence payée pour rien'],
+    },
+    {
+      t: 'Double authentification et EDR',
+      lead: 'Un mot de passe volé ne suffit plus, et les comportements suspects sont repérés sur les postes.',
+      faire: ['Activation de la double authentification pour chaque compte', 'Aide à l’installation sur les téléphones', 'Déploiement d’une protection EDR sur les postes', 'Suivi des alertes'],
+      apport: ['Des comptes bien plus difficiles à pirater', 'Une attaque détectée tôt sur un poste', 'Le poste touché peut être isolé du réseau'],
+    },
+    {
+      t: 'Droits d’accès revus',
+      lead: 'Chacun accède à ce dont il a besoin, et seulement à cela.',
+      faire: ['Inventaire des accès existants', 'Définition des droits par rôle', 'Comptes d’administration séparés des comptes courants', 'Revue régulière avec vous'],
+      apport: ['Les données sensibles réservées aux bonnes personnes', 'Moins de dégâts si un compte est compromis', 'Des accès clairs et documentés'],
+    },
+    {
+      t: 'Sensibilisation au phishing',
+      lead: 'Vos équipes sont la première protection : nous leur montrons à quoi ressemble un piège.',
+      faire: ['Atelier court avec des exemples concrets', 'Les signes qui doivent alerter', 'La conduite à tenir après un clic', 'Des rappels dans la durée'],
+      apport: ['Moins de clics sur les faux messages', 'Des signalements plus rapides', 'Des réflexes utiles aussi en dehors du bureau'],
+    },
+  ],
+  'infogerance-support': [
+    {
+      t: 'Surveillance à distance',
+      lead: 'Nous voyons les problèmes venir, souvent avant qu’ils vous arrêtent.',
+      faire: ['Suivi des postes, serveurs et équipements réseau', 'Contrôle quotidien des sauvegardes', 'Alertes : disque plein, équipement hors ligne, échec', 'Application des mises à jour'],
+      apport: ['Moins de pannes subies', 'Un parc tenu à jour', 'Une vision claire de l’état de votre informatique'],
+    },
+    {
+      t: 'Dépannage à distance puis sur place',
+      lead: 'La plupart des soucis se règlent sans déplacement. Sinon, nous venons.',
+      faire: ['Prise de la demande par ticket ou message', 'Diagnostic à distance, avec votre accord', 'Correction immédiate quand c’est possible', 'Intervention sur site si besoin'],
+      apport: ['À distance : prise en charge dans la journée ouvrée', 'Sur site : sous 48 heures ouvrées', 'Moins de temps perdu pour vos équipes'],
+    },
+    {
+      t: 'Compte rendu après intervention',
+      lead: 'Vous savez ce qui s’est passé, ce qui a été fait et ce qu’il reste à faire.',
+      faire: ['Description du problème et de sa cause', 'Liste des actions réalisées', 'Points à surveiller ou à prévoir', 'Historique conservé'],
+      apport: ['Aucune intervention « boîte noire »', 'Des pannes récurrentes vite repérées', 'Une documentation qui reste à vous'],
+    },
+    {
+      t: 'Gestion de vos fournisseurs',
+      lead: 'Opérateur, éditeur, fournisseur : nous parlons leur langage à votre place.',
+      faire: ['Ouverture et suivi des tickets chez le fournisseur', 'Diagnostic pour savoir qui doit agir', 'Relances jusqu’à la résolution', 'Aide au choix lors d’un renouvellement'],
+      apport: ['Un seul interlocuteur pour vous', 'Moins d’heures passées au téléphone', 'Plus de renvoi de responsabilité'],
+    },
+  ],
+  reseau: [
+    {
+      t: 'Réseau propre et documenté',
+      lead: 'Un réseau rangé et compris se dépanne vite et tient dans le temps.',
+      faire: ['Remise au propre de la baie et du brassage', 'Étiquetage des câbles et des prises', 'Wi-Fi couvrant vos locaux', 'Réseau invités séparé et plan du réseau remis'],
+      apport: ['Une connexion stable', 'Vos visiteurs n’accèdent pas à vos données', 'Un dépannage beaucoup plus rapide'],
+    },
+    {
+      t: 'Pare-feu et télétravail sécurisé',
+      lead: 'Le pare-feu filtre ce qui entre et sort, le VPN protège les accès à distance.',
+      faire: ['Installation et réglage du pare-feu', 'Mise en place d’un VPN chiffré', 'Accès nominatifs avec double authentification', 'Mises à jour et suivi des règles'],
+      apport: ['Télétravailler comme au bureau', 'Des connexions chiffrées', 'Moins de portes ouvertes aux attaques'],
+    },
+    {
+      t: 'Liaison entre plusieurs sites',
+      lead: 'Vos agences travaillent ensemble comme si elles étaient sous le même toit.',
+      faire: ['Liaison chiffrée entre les sites', 'Partage des fichiers et des applications', 'Adressage et règles cohérents', 'Surveillance de la liaison'],
+      apport: ['Les mêmes outils sur chaque site', 'Des échanges protégés', 'Un seul réseau à gérer'],
+    },
+    {
+      t: 'Double accès internet et téléphonie',
+      lead: 'Si une connexion tombe, la deuxième prend le relais : c’est le principe du SD-WAN.',
+      faire: ['Choix d’un second accès, par exemple 4G/5G', 'Bascule automatique entre les deux', 'Priorité aux usages importants', 'Mise en place de la téléphonie sur IP'],
+      apport: ['Internet maintenu quand la box tombe', 'Des appels qui continuent', 'Un téléphone qui suit vos équipes'],
+    },
+  ],
+  'systemes-sauvegarde': [
+    {
+      t: 'Sauvegarde automatique hors site',
+      lead: 'Une copie de vos données part chaque jour hors de vos locaux, en France, par exemple chez OVHcloud.',
+      faire: ['Choix des données à protéger', 'Planification automatique, sans action de votre part', 'Copie hors site chiffrée', 'Conservation de plusieurs versions'],
+      apport: ['Vos données survivent à un vol ou un incendie', 'Retour possible à une version saine après une attaque', 'Des données hébergées en France'],
+    },
+    {
+      t: 'Sauvegarde de Microsoft 365',
+      lead: 'Microsoft fait tourner le service, mais ne conserve pas indéfiniment ce que vous supprimez.',
+      faire: ['Sauvegarde des boîtes mail', 'Sauvegarde de OneDrive et SharePoint', 'Sauvegarde des fichiers et discussions Teams', 'Restauration à la demande'],
+      apport: ['Un mail ou un fichier effacé se récupère', 'Les données d’un salarié parti sont conservées', 'Une copie indépendante de Microsoft'],
+    },
+    {
+      t: 'Suivi et tests de restauration',
+      lead: 'Une sauvegarde ne vaut que si on sait la restaurer.',
+      faire: ['Contrôle du résultat de chaque sauvegarde', 'Correction des échecs', 'Restaurations d’essai régulières', 'Compte rendu de l’état des sauvegardes'],
+      apport: ['Pas de mauvaise surprise le jour de la panne', 'Un délai de reprise connu', 'La preuve que vos données sont récupérables'],
+    },
+    {
+      t: 'Veeam, NAS, serveurs et virtualisation',
+      lead: 'Les bons outils selon votre taille, sans jargon.',
+      faire: ['Veeam pour sauvegarder serveurs et machines virtuelles', 'Copie de votre NAS (boîtier de stockage) vers le cloud', 'Installation et suivi de serveurs Windows', 'Virtualisation : plusieurs serveurs sur une seule machine'],
+      apport: ['Moins de matériel à entretenir', 'Un serveur redémarré plus vite après une panne', 'Une solution de cloud souverain possible'],
+    },
+  ],
+};
+
 export const POPS = {
   sauv: { t: 'Sauvegarde et cloud', b: 'Vos serveurs chez un hébergeur partenaire. Nous les installons, les surveillons et testons la restauration de vos données.' },
   res: { t: 'Réseau et Wi-Fi', b: 'Wi-Fi, firewall, connectivité, téléphonie IP, déménagement : on s’en charge de bout en bout.' },
